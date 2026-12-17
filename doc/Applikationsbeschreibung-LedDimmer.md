@@ -55,7 +55,7 @@ Je nach ausgewählter Hardware-Variante erscheinen hier zusätzliche Einstellung
 #### **PWM-Frequenz**
 
 <!-- DOC Skip="1" -->
-Erscheint nur, wenn eine Hardware-Variante für Constant Voltage ausgewählt ist.
+Erscheint nur, wenn die gewählte Hardware-Variante eine einstellbare PWM-Frequenz unterstützt.
 
 Hier kann die PWM-Frequenz zwischen 200 und 1200 Hz gewählt werden.
 
@@ -65,7 +65,7 @@ Höhere Frequenzen sind für das Auge (und Kameras) weniger sichtbar, niedrigere
 #### **Dimmart Constant Current**
 
 <!-- DOC Skip="1" -->
-Erscheint nur, wenn eine Hardware-Variante für Constant Current ausgewählt ist.
+Erscheint nur, wenn die gewählte Hardware-Variante Konstantstrom-Ausgänge hat.
 
 Hier kann die Art der Dimmung gewählt werden:
 
