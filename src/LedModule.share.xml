@@ -2,6 +2,7 @@
 <?xml-model href="../../../../Organization/knxprod-support/knx_project_20/knx-editor.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <KNX xmlns:op="http://github.com/OpenKNX/OpenKNXproducer" xmlns="http://knx.org/xml/project/20" CreatedBy="KNX MT" ToolVersion="5.1.255.16695">
   <op:config name="%LED_HardwareSelect%" value="0" />
+  <op:config name="%LED_HardwareVariantDefault%" value="0" />
 
   <ManufacturerData>
     <Manufacturer>
@@ -195,7 +196,7 @@
               <Parameter Id="%AID%_P-%TT%00038" Name="DisplayNumChannels"                     ParameterType="%AID%_PT-ValueDpt5" Text="" Value="%N%" Access="None"/>
               <Union SizeInBit="8">
                 <Memory CodeSegment="%AID%_RS-04-00000" Offset="0" BitOffset="0" />
-                <Parameter Id="%AID%_UP-%TT%00001" Name="HardwareVariant"                     ParameterType="%AID%_PT-HardwareVariant" Offset="0" BitOffset="0" Text="Hardware-Variante" Value="0" />
+                <Parameter Id="%AID%_UP-%TT%00001" Name="HardwareVariant"                     ParameterType="%AID%_PT-HardwareVariant" Offset="0" BitOffset="0" Text="Hardware-Variante" Value="%LED_HardwareVariantDefault%" />
                 <!-- 2 bits free -->
                 <Parameter Id="%AID%_UP-%TT%00006" Name="DimmerCcType"                        ParameterType="%AID%_PT-DimmerCcType" Offset="0" BitOffset="6" Text="Dimmart Constant Current" Value="0" />
                 <!-- 1 bit free -->
