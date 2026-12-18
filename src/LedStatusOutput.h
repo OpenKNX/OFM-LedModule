@@ -14,6 +14,7 @@ struct StatusValueState
     uint32_t rateTimer = 0;       // rate-limit timer for change-driven sends
     bool wasInTransition = false; // edge detector: was the value fading on the previous loop?
     bool primed = false;          // has lastSent been written at least once?
+    bool firstInterval = false;   // transition started, no intermediate value sent yet
 };
 
 // One consistent status-feedback mechanism for the whole OFM-LedModule (brightness, colour
@@ -26,8 +27,8 @@ namespace StatusOutput
     //     rateLimitMS. Pass 0 thresholds to send on any change.
     //   - For values that fade to a target (pass inTransition = true while fading), the exact
     //     final value is always transmitted once when the transition completes, even if a
-    //     threshold would have suppressed it. The first intermediate value is only sent after one
-    //     full rateLimitMS interval, so a fade shorter than rateLimitMS sends just the end value.
+    //     threshold would have suppressed it. The first intermediate value is only sent after
+    //     1.5 x rateLimitMS, so a fade up to that length sends just the end value.
     //     Continuously measured values pass inTransition = false.
     //   - Cyclic sending (cyclicTimeMS) is independent of the above.
     //   - scale multiplies the value for change detection so small analogue values keep
@@ -53,10 +54,15 @@ namespace StatusOutput
         state.wasInTransition = inTransition;
 
         // Start the rate-limit clock when a transition begins, so the first intermediate value is
-        // only sent after a full rateLimitMS interval: a fade shorter than rateLimitMS therefore
-        // emits just the end value, while a longer fade emits an intermediate every rateLimitMS.
+        // only sent after 1.5 x rateLimitMS: a fade up to that length emits just the end value
+        // (no race between the rate limit and a fade of exactly rateLimitMS), while a longer
+        // fade emits further intermediates every rateLimitMS.
         if (justStarted)
+        {
             state.rateTimer = delayTimerInit();
+            state.firstInterval = true;
+        }
+        const uint32_t rateWaitMS = (inTransition && state.firstInterval) ? rateLimitMS + rateLimitMS / 2 : rateLimitMS;
 
         const bool changed = !state.primed || scaledValue != state.lastSent;
         const float diff = scaledValue >= state.lastSent ? scaledValue - state.lastSent : state.lastSent - scaledValue;
@@ -68,7 +74,7 @@ namespace StatusOutput
             ko.value(value, dpt);
             sent = true;
         }
-        else if (gateSend && changed && (rateLimitMS == 0 || delayCheckMillis(state.rateTimer, rateLimitMS)))
+        else if (gateSend && changed && (rateLimitMS == 0 || delayCheckMillis(state.rateTimer, rateWaitMS)))
         {
             const bool changedEnough = !state.primed ||
                                        ((minChangePercent <= 0.0f || diff >= state.lastSent * minChangePercent / 100.0f) &&
@@ -85,6 +91,7 @@ namespace StatusOutput
             state.lastSent = scaledValue;
             state.primed = true;
             state.rateTimer = delayTimerInit();
+            state.firstInterval = false;
         }
         else
             ko.valueNoSend(value, dpt);
