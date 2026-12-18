@@ -3,10 +3,10 @@
 #include <Adafruit_NeoPixel.h>
 #include <SPI.h>
 #include <Wire.h>
-#ifdef OPENKNX_LED_TEMPSENS_ADDR
-    #if defined(OPENKNX_LED_TEMPSENS_TYPE_TMP100) || defined(OPENKNX_LED_TEMPSENS_TYPE_TMP102)
-        #include <PCT2075.h>
-    #endif
+// I2C temperature sensor: only with address and type (TMP100/TMP101 or TMP102)
+#if defined(OPENKNX_LED_TEMPSENS_ADDR) && (defined(OPENKNX_LED_TEMPSENS_TYPE_TMP100) || defined(OPENKNX_LED_TEMPSENS_TYPE_TMP102))
+    #define LEDMODULE_TEMPSENS_I2C
+    #include <PCT2075.h>
 #endif
 #include "HWDimmer/HWDimmer.h"
 #ifdef LEDMODULE_DIMMER_PCA9685
@@ -53,10 +53,8 @@ class LedModule : public OpenKNX::Module
     uint8_t _RGBW_HWChannels[LED_RGBW_ChannelCount][4];
     uint8_t _RGBTW_HWChannels[LED_RGBTW_ChannelCount][5];
     uint8_t _CO_HWChannels[LED_CO_ChannelCount][1];
-#if defined(OPENKNX_LED_TEMPSENS_TYPE_TMP100) || defined(OPENKNX_LED_TEMPSENS_TYPE_TMP102)
-    #ifdef OPENKNX_LED_TEMPSENS_ADDR
-        PCT2075 _temperature = PCT2075(OPENKNX_LED_TEMPSENS_ADDR, &OPENKNX_LED_TEMPSENS_WIRE);
-    #endif
+#ifdef LEDMODULE_TEMPSENS_I2C
+    PCT2075 _temperature = PCT2075(OPENKNX_LED_TEMPSENS_ADDR, &OPENKNX_LED_TEMPSENS_WIRE);
 #endif
 
     void setupCustomFlash();

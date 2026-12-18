@@ -179,20 +179,19 @@ void LedModule::setupChannels()
 
 void LedModule::setupTemperatureSensor()
 {
-    #ifdef OPENKNX_GPIO_WIRE
-        #if OPENKNX_LED_TEMPSENS_WIRE == OPENKNX_GPIO_WIRE
-            return;
-        #endif
-    #endif
-    #ifdef OPENKNX_LED_TEMPSENS_WIRE
+#ifdef LEDMODULE_TEMPSENS_I2C
+    // Start the bus only if the sensor has its own pins. Without pins the sensor shares a bus
+    // that is started elsewhere (e.g. OPENKNX_LED_TEMPSENS_WIRE set to OPENKNX_GPIO_WIRE).
+    #if defined(OPENKNX_LED_TEMPSENS_PIN_SDA) && defined(OPENKNX_LED_TEMPSENS_PIN_SCL)
     OPENKNX_LED_TEMPSENS_WIRE.setSDA(OPENKNX_LED_TEMPSENS_PIN_SDA);
     OPENKNX_LED_TEMPSENS_WIRE.setSCL(OPENKNX_LED_TEMPSENS_PIN_SCL);
     OPENKNX_LED_TEMPSENS_WIRE.begin();
-    _temperature.begin();
     #endif
+    _temperature.begin();
     #ifdef OPENKNX_LED_TEMPSENS_TYPE_TMP100
     _temperature.setConfiguration(0x60);    // change to 12bit mode for compatibility with PTC2075 lib
     #endif
+#endif
 }
 
 void LedModule::setupFrontPlate()
@@ -299,7 +298,7 @@ void LedModule::loop(bool configured)
         _pDimmer->loop();
 
         float temperature = TEMPERATURE_INVALID;
-#ifdef OPENKNX_LED_TEMPSENS_ADDR
+#ifdef LEDMODULE_TEMPSENS_I2C
         temperature = _temperature.getTemperature();
 #elifdef LEDMODULE_CURRENT_ADDR
         temperature = _pDimmer->getTemperatureAvg();
