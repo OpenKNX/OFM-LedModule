@@ -23,8 +23,6 @@
     #define LEDMODULE_PWM_PINS 0 // dummy value to define pins arry for compiler
 #endif
 
-#define LEDMODULE_HARDWARE_NAME "OFM-LedModule"
-
 /**
  * @brief HW dimming is based on I2C PWM driver IC PCA9685PW
  */

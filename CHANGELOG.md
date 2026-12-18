@@ -42,6 +42,11 @@
   nur Bus und Pins definiert, ließ sich nicht bauen. Behoben: Teilte sich der Sensor den Bus mit `OPENKNX_GPIO_WIRE`,
   blieb der TMP100 im 9-Bit-Modus.
 
+### Konsole
+
+- Die Versionsausgabe (`v`) zeigt das Modul mit Version und Commit (`LedModule`), bisher war es ausgeblendet. Log-Präfix
+  und Laufzeitstatistik heißen `LedModule` statt `OFM-LedModule`.
+
 ## Ältere Versionen
 
 Diese Datei wird ab der Version nach 0.13.0 gepflegt. Ältere Änderungen stehen nur in der Git-Historie.

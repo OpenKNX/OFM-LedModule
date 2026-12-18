@@ -4,14 +4,9 @@
 
 #include "Colors.h"
 
-const std::string LedModule::name() { return LEDMODULE_HARDWARE_NAME; }
+const std::string LedModule::name() { return "LedModule"; }
 
-const std::string LedModule::version()
-{
-    // hides the module in the version output on the console, because the firmware
-    // version is sufficient.
-    return "";
-}
+const std::string LedModule::version() { return MODULE_LedModule_Version; }
 
 void LedModule::setup(bool configured)
 {
