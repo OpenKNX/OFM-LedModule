@@ -7,11 +7,5 @@
         "adafruit/Adafruit BusIO": "^1.17.4",
         "robtillaart/INA238": "^0.1.1",
         "robtillaart/PCT2075": "^0.1.1"
-    },
-    "build": {
-        "flags": [
-            "-Iinc/HWDimmer",
-            "-Iinc/Channels"
-        ]
     }
 }

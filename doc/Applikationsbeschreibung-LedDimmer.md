@@ -2,19 +2,13 @@
 
 Die Applikation LED-Dimmer erlaubt die Verwaltung von Dimmkanälen innerhalb der ETS.
 
-## Änderungshistorie
-
-Im folgenden werden Änderungen an dem Dokument erfasst, damit man nicht immer das Gesamtdokument lesen muss, um Neuerungen zu erfahren.
-
-* tbd
-
 # **LED-Dimmer**
 
 <!-- DOC HelpContext="Dokumentation" -->
 Mit diesem Modul können LED-Dimmkanälen den verfügbaren Hardwarekanälen zugeordnet und parametrisiert werden.
 
-<!-- DOCCONTENT 
-https://github.com/OpenKNX/OFM-LedDimmer/blob/main/doc/Applikationsbeschreibung-LedDimmer.md
+<!-- DOCCONTENT
+Eine vollständige Applikationsbeschreibung ist unter folgendem Link verfügbar: https://github.com/OpenKNX/OFM-LedModule/blob/v1/doc/Applikationsbeschreibung-LedDimmer.md
 DOCCONTENT -->
 
 ## **Allgemein**
