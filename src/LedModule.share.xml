@@ -355,6 +355,9 @@
                   </when>
                 </choose>
 
+                <ParameterSeparator Id="%AID%_PS-nnn" Text="" UIHint="HorizontalRuler" />
+                <ParameterSeparator Id="%AID%_PS-nnn" Text="LED-Kanalzuordnung" UIHint="Headline" />
+                <ParameterSeparator Id="%AID%_PS-nnn" Text="" UIHint="Headline" />
                 <!-- Table header -->
                 <ParameterBlock Id="%AID%_PB-nnn" Inline="true" Layout="Grid" HelpContext="LED-Kanalzuordnung">
                   <Rows>
